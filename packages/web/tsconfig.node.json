@@ -30,6 +30,7 @@
 		}
 	},
 	"include": [
+		"api/**/*.ts",
 		"vite.config.ts",
 		"src/__server.ts",
 		"src/server.ts"

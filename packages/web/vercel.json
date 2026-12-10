@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "bunVersion": "1.4.x",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run tsc -p tsconfig.node.json && bun run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/crm-entry.ts": {
+      "includeFiles": "{../../node_modules,node_modules}/{.bun/@better-auth+telemetry@*/node_modules/@better-auth/telemetry,.bun/@better-auth+utils@*/node_modules/@better-auth/utils,@better-auth/telemetry,@better-auth/utils}/dist/**/*.mjs"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:__greencom_api_path+",
+      "destination": "/api/crm-entry?__greencom_api_path=:__greencom_api_path"
+    },
+    {
+      "source": "/((?!api(?:/|$)|assets(?:/|$)|.*\\.[^/]+$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
