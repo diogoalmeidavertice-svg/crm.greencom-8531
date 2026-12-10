@@ -1,10 +1,8 @@
-/// <reference types="bun" />
-
 import app from '../src/api/index.js';
 
 const rewrittenPath = '__greencom_api_path';
 
-export default function handleCrmRequest(request: Request) {
+function handleCrmRequest(request: Request) {
   // Vercel's Bun adapter can supply a path instead of an absolute URL.
   const url = new URL(request.url, process.env.WEBSITE_URL || 'http://localhost');
 
@@ -20,4 +18,4 @@ export default function handleCrmRequest(request: Request) {
   return app.fetch(url.href === request.url ? request : new Request(url, request));
 }
 
-Bun.serve({ fetch: handleCrmRequest });
+export default { fetch: handleCrmRequest };
