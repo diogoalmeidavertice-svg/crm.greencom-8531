@@ -18,3 +18,8 @@
 
 ## Gestão de pedidos (aprovada)
 Administradores atribuem pedidos a um responsável (cria ou reutiliza a ficha pelo NIF sem sobrescrever dados existentes) e eliminam pedidos com confirmação, incluindo os PDFs mas não a ficha. Atribuídos permanecem no histórico. Testar papéis, reutilização, repetição e eliminação com armazenamento real e base isolada.
+
+## Vercel — correção aprovada
+- Confirmado: API pública na Vercel devolve 404, ao contrário do preview Runable. O build Vite não inicia o servidor Bun de produção.
+- Adicionar uma função Vercel no pacote web que encaminha para o Hono existente; separar API e SPA. Não alterar autenticação, permissões, base de produção ou publicação.
+- Testar deteção da função, regras de routing e autenticação com uma base local descartável. Entregar patch e instruções para publicação pelo utilizador.
