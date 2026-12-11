@@ -20,7 +20,7 @@ const nav = [
   { label: 'Calendário', slug: '/calendario', icon: CalendarDays }, { label: 'Clientes', slug: '/clientes', icon: UsersRound },
   { label: 'Reports', slug: '/reports', icon: FileText },
   { label: 'Pedidos de propostas', slug: proposalInboxPath, icon: Inbox, adminOnly: true, privateOnly: true },
-  { label: websiteAnalysisLabel, slug: websiteAnalysisPath, icon: Globe },
+  { label: websiteAnalysisLabel, slug: websiteAnalysisPath, icon: Globe, adminOnly: true, privateOnly: true },
   { label: 'Utilizadores', slug: '/utilizadores', icon: ShieldCheck, adminOnly: true },
 ];
 export default function Index() {
@@ -54,7 +54,10 @@ function Workspace({ actor, location, demo, dark, toggleTheme, signOut }: { acto
   const atInbox = location === prefix + proposalInboxPath || location.startsWith(`${prefix}${proposalInboxPath}/`);
   const requestId = atInbox ? location.slice((prefix + proposalInboxPath).length + 1) : '';
   const inboxDenied = atInbox && (demo || actor.role !== 'admin');
-  const current = nav.find(item => item.slug === (atInbox ? proposalInboxPath : location.slice(prefix.length)) && (atInbox || items.includes(item))) ?? items[0];
+  const atWebsiteInbox = location === prefix + websiteAnalysisPath || location.startsWith(`${prefix}${websiteAnalysisPath}/`);
+  const websiteRequestId = atWebsiteInbox ? location.slice((prefix + websiteAnalysisPath).length + 1) : '';
+  const websiteDenied = atWebsiteInbox && (demo || actor.role !== 'admin');
+  const current = nav.find(item => item.slug === (atInbox ? proposalInboxPath : atWebsiteInbox ? websiteAnalysisPath : location.slice(prefix.length)) && (atInbox || atWebsiteInbox || items.includes(item))) ?? items[0];
   const [toast, setToast] = useState('');
   const [leaving, setLeaving] = useState(false);
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 5200); return () => clearTimeout(timer); }, [toast]);
@@ -70,7 +73,7 @@ function Workspace({ actor, location, demo, dark, toggleTheme, signOut }: { acto
       <div className="work-content">
         {demo && <div className="demo-banner"><FlaskConical size={16}/><strong>Demonstração</strong><span>Dados fictícios · apenas leitura</span><Link href="/">Ir para o acesso <ChevronRight size={15}/></Link></div>}
         {!demo && directory.isError && <ErrorNote message="Não foi possível carregar a lista de responsáveis."/>}
-        {inboxDenied ? <ErrorNote message="Os pedidos de propostas estão reservados a administradores."/> : current.slug === proposalInboxPath ? <ProposalInbox requestId={requestId || undefined} people={people} notify={setToast}/> : current.slug === websiteAnalysisPath ? <WebsiteAnalysis/> : current.slug === '/clientes' ? <Customers actor={actor} people={people} customers={customers} demo={demo} notify={setToast} loading={!demo && portfolio.isLoading} failed={!demo && portfolio.isError}/> : current.slug === '/reports' ? <Reports customers={customers} demo={demo} notify={setToast}/> : current.slug === '/utilizadores' ? <Team actor={actor} demo={demo} notify={setToast}/> : <Calendar actor={actor} people={people} customers={customers} demo={demo} notify={setToast}/>}
+        {inboxDenied ? <ErrorNote message="Os pedidos de propostas estão reservados a administradores."/> : current.slug === proposalInboxPath ? <ProposalInbox requestId={requestId || undefined} people={people} notify={setToast}/> : websiteDenied ? <ErrorNote message="A Análise Web Site está reservada a administradores."/> : current.slug === websiteAnalysisPath ? <WebsiteAnalysis requestId={websiteRequestId || undefined}/> : current.slug === '/clientes' ? <Customers actor={actor} people={people} customers={customers} demo={demo} notify={setToast} loading={!demo && portfolio.isLoading} failed={!demo && portfolio.isError}/> : current.slug === '/reports' ? <Reports customers={customers} demo={demo} notify={setToast}/> : current.slug === '/utilizadores' ? <Team actor={actor} demo={demo} notify={setToast}/> : <Calendar actor={actor} people={people} customers={customers} demo={demo} notify={setToast}/>}
       </div>
     </main>
     {toast && <output className="toast">{demo ? <Info size={20}/> : <CircleCheck size={20}/>}<span>{toast}</span><button aria-label="Fechar notificação" onClick={() => setToast('')}><X size={16}/></button></output>}

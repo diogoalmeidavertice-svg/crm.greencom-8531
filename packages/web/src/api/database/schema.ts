@@ -41,3 +41,24 @@ export const incomingProposals = sqliteTable('crm_incoming_proposals', {
 }, t => [uniqueIndex('crm_incoming_proposals_key').on(t.idempotencyKey), index('crm_incoming_proposals_received').on(t.receivedAt)]);
 
 export type StoredProposalPdf = { id: string; key: string; name: string; size: number; sha256: string };
+
+export type StoredWebsiteFile = { id: string; key: string; name: string; size: number; type: string };
+export const incomingWebsiteRequests = sqliteTable('crm_website_requests', {
+  id: text('id').primaryKey().notNull(),
+  idempotencyKey: text('idempotency_key').notNull(),
+  fingerprint: text('fingerprint').notNull(),
+  name: text('name').notNull(),
+  customerType: text('customer_type').notNull(),
+  email: text('email').notNull(),
+  phone: text('phone').notNull(),
+  service: text('service').notNull(),
+  message: text('message').notNull(),
+  consentAt: text('consent_at').notNull(),
+  receivedAt: text('received_at').notNull(),
+  rateBucket: text('rate_bucket'),
+  attachments: text('attachments', { mode: 'json' }).$type<StoredWebsiteFile[]>().notNull(),
+}, t => [
+  uniqueIndex('crm_website_requests_key').on(t.idempotencyKey),
+  index('crm_website_requests_received').on(t.receivedAt, t.id),
+  index('crm_website_requests_rate').on(t.rateBucket),
+]);

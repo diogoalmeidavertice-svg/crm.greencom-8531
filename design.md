@@ -8,7 +8,7 @@ Entrada com painel de marca em floresta e formulário claro. A pré-visualizaç�
 
 **Pedidos de propostas:** caixa de entrada reservada à administração, com a mesma tipografia, navegação e tabela do CRM. Pesquisa por ficha e filtro por estado; contactos e dados energéticos só no detalhe. O detalhe tem um endereço próprio para manter o contexto após o início de sessão. A demonstração não consulta pedidos privados.
 
-**Análise Web Site:** abaixo de «Pedidos de propostas» na navegação. Página reservada, com o cabeçalho e o estado vazio do CRM, sem métricas nem ligação a serviços externos.
+**Análise Web Site:** abaixo de «Pedidos de propostas» na navegação. Caixa de entrada exclusiva a administradores, separada da RZEnergy. Lista cronológica dos pedidos do formulário do site e página de detalhe com contacto, mensagem, autorização e descarga privada de fotos/PDF. Usa a tabela e os estados de carregamento, erro e vazio do CRM; não é visível na demonstração.
 
 ## Anexos dos pedidos
 
