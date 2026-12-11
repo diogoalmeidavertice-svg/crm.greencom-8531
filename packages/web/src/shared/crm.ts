@@ -13,3 +13,6 @@ export const proposalStatuses = ['Pendente', 'Em preparação', 'Enviada', 'Canc
 export const proposalInboxStatuses = [...proposalStatuses, 'Atribuído'] as const;
 export type ProposalStatus = typeof proposalInboxStatuses[number];
 export type ProposalIntake = { sourceId: string; name: string; nif: string; phone: string; email: string; address: string; services: string[]; consumption: string; power: string; supplier: string };
+
+export const websiteRequestStatuses = proposalStatuses;
+export type WebsiteRequestStatus = typeof websiteRequestStatuses[number];

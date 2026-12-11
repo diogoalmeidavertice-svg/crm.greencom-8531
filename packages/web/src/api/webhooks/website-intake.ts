@@ -71,8 +71,8 @@ export async function receiveWebsiteRequest(c: Context) {
   const { nome: name, tipo: customerType, email, telefone: phone, procura: service, mensagem: message } = parsed.data;
   const values = { name, customerType, email, phone, service, message };
   const fingerprint = digest(JSON.stringify([values, files.map(({ name, hash }) => [name, hash])])).toString('hex');
-  const findExisting = async () => (await db.select({ fingerprint: table.fingerprint }).from(table).where(eq(table.idempotencyKey, idempotencyKey)))[0];
-  const reply = (other: { fingerprint: string } | undefined) => other?.fingerprint === fingerprint ? c.json({ ok: true }, 200) : c.json({ ok: false }, 409);
+  const findExisting = async () => (await db.select({ fingerprint: table.fingerprint, deletionStartedAt: table.deletionStartedAt }).from(table).where(eq(table.idempotencyKey, idempotencyKey)))[0];
+  const reply = (other: Awaited<ReturnType<typeof findExisting>>) => other && !other.deletionStartedAt && other.fingerprint === fingerprint ? c.json({ ok: true }, 200) : c.json({ ok: false }, 409);
 
   try {
     const duplicate = await findExisting();

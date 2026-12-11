@@ -7,9 +7,11 @@ import { demoReports } from '../lib/demo';
 import { formatDay } from '../lib/format';
 import { useProposals, useReports } from '../queries/crm';
 import { Empty, ErrorNote, Loading, Modal, ReadOnly, Status } from './crm-ui';
+import { CustomerWebsiteRequest } from './website-request-management';
 
 export function CustomerDialog({ customer, actor, people, demo, onClose, onDone }: {customer?: Customer; actor: Person; people: Person[]; demo: boolean; onClose: () => void; onDone: (message: string) => void}) {
   const [tab, setTab] = useState('info');
+  const [ownerDraft, setOwnerDraft] = useState<string>();
   const action = useAction(onDone);
   const readOnly = !!customer && !customer.editable;
   const canHistory = customer && (!readOnly || demo);
@@ -43,7 +45,7 @@ export function CustomerDialog({ customer, actor, people, demo, onClose, onDone 
         <label>Potência<input name="power" aria-label="Potência" maxLength={250} defaultValue={customer?.power}/></label>
         <label>Fornecedor atual<input name="supplier" aria-label="Fornecedor atual" maxLength={250} defaultValue={customer?.supplier}/></label>
         <label>Estado<select name="status" aria-label="Estado" defaultValue={customer?.status}>{statuses.map(state => <option key={state}>{state}</option>)}</select></label>
-        {allowOwner ? <label className="full">Responsável<select name="ownerId" aria-label="Responsável" defaultValue={customer?.ownerId ?? (actor.role === 'call' ? actor.id : '')}>{actor.role === 'admin' && <option value="">Sem responsável</option>}{ownerList.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}</select></label> : <label className="full">Responsável<input aria-label="Responsável" value={people.find(p => p.id === (customer?.ownerId ?? actor.id))?.name ?? 'Sem responsável'} readOnly /></label>}
+        {allowOwner ? <label className="full">Responsável<select name="ownerId" aria-label="Responsável" value={ownerDraft ?? customer?.ownerId ?? (actor.role === 'call' ? actor.id : '')} onChange={event => setOwnerDraft(event.target.value)}>{actor.role === 'admin' && <option value="">Sem responsável</option>}{ownerList.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}</select></label> : <label className="full">Responsável<input aria-label="Responsável" value={people.find(p => p.id === (customer?.ownerId ?? actor.id))?.name ?? 'Sem responsável'} readOnly /></label>}
         <label className="full">Notas<textarea name="notes" aria-label="Notas" maxLength={6000} rows={3} defaultValue={customer?.notes}/></label>
       </fieldset>
       {action.error && <ErrorNote message={action.error} />}
@@ -57,6 +59,7 @@ export function CustomerDialog({ customer, actor, people, demo, onClose, onDone 
     </form>}
     {tab === 'info' && remove && customer && <div className="confirm-row"><span>Apagar a ficha e os respetivos reports? Os eventos mantêm-se.</span><button className="button danger" disabled={action.busy} onClick={() => void action.run(() => client.customers.remove({ id: customer.id }), 'Ficha apagada.')}>Confirmar</button></div>}
     {tab === 'info' && confirmRequest && customer && <div className="confirm-row neutral"><span>Enviar os dados guardados desta ficha para o CRM de propostas?</span><button className="button primary" disabled={action.busy} onClick={() => void action.run(async () => { const response = await client.proposals.request({ id: customer.id }); setSent(response.url); setConfirmRequest(false); window.open(response.url, '_blank', 'noopener,noreferrer'); })}>Enviar</button></div>}
+    {tab === 'info' && customer && !demo && actor.role === 'admin' && <CustomerWebsiteRequest customerId={customer.id} people={people} onReassigned={() => setOwnerDraft(undefined)}/>}
     {sent && <div className="mini-note"><a className="text-button" href={sent} target="_blank" rel="noreferrer">Abrir pedido <ArrowUpRight size={15}/></a></div>}
   </Modal>;
 }

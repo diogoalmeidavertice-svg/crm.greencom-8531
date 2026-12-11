@@ -15,3 +15,5 @@ Entrada com painel de marca em floresta e formulário claro. A pré-visualizaç�
 No detalhe de um pedido recebido, mostrar os PDFs numa secção própria com nome e descarga exclusiva a administradores, através de um URL privado e temporário.
 
 No detalhe do pedido, «Atribuir cliente» abre um seletor de responsável; o estado Atribuído confirma a operação e a ficha fica em Clientes. «Eliminar pedido» usa um diálogo de confirmação distinto e avisa que a ficha não será apagada.
+
+**Seguimento do site:** repetir os painéis «Seguimento» e «Gestão do pedido» da referência no detalhe do pedido e, só para administradores, na ficha associada. Identificar o estado como pertencente ao pedido do site, não à ficha. Mostrar a associação e o responsável sem substituir o estado de seguimento por «Atribuído». Usar a confirmação nativa do CRM para eliminação, com aviso explícito de que a ficha permanece em Clientes.

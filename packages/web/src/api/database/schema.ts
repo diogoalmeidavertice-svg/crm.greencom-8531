@@ -1,5 +1,5 @@
 import { index, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
-import type { ProposalIntake, ProposalStatus } from '../../shared/crm';
+import type { ProposalIntake, ProposalStatus, WebsiteRequestStatus } from '../../shared/crm';
 import { user } from './auth-schema';
 export * from './auth-schema';
 
@@ -57,8 +57,13 @@ export const incomingWebsiteRequests = sqliteTable('crm_website_requests', {
   receivedAt: text('received_at').notNull(),
   rateBucket: text('rate_bucket'),
   attachments: text('attachments', { mode: 'json' }).$type<StoredWebsiteFile[]>().notNull(),
+  status: text('status').$type<WebsiteRequestStatus>().notNull().default('Pendente'),
+  customerId: text('customer_id').references(() => customers.id, { onDelete: 'set null' }),
+  deletionStartedAt: text('deletion_started_at'),
+  deletedAt: text('deleted_at'),
 }, t => [
   uniqueIndex('crm_website_requests_key').on(t.idempotencyKey),
+  uniqueIndex('crm_website_requests_customer').on(t.customerId),
   index('crm_website_requests_received').on(t.receivedAt, t.id),
   index('crm_website_requests_rate').on(t.rateBucket),
 ]);

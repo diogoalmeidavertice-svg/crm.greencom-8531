@@ -36,3 +36,4 @@ input:not([type=checkbox]),textarea,select{width:100%;min-width:0;background:var
 .login-form input,.form-grid :is(input,select,textarea){font-weight:400}
 .proposal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 22px;padding:0 18px 18px;margin:0}.proposal-fields div{min-width:0;padding-top:10px;border-top:1px solid var(--line)}.proposal-fields dt{color:var(--muted);font-size:11px;font-weight:600}.proposal-fields dd{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.proposal-status-form>.error-note{margin:0 18px 14px}.work-content .page-head h1,.table-scroll .person-cell{overflow-wrap:anywhere}
 .status-4{background:var(--accent-soft);color:var(--accent)}
+.website-customer-workflow{display:grid;gap:10px}.website-workflow-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}.website-linked{display:table;margin-top:3px}

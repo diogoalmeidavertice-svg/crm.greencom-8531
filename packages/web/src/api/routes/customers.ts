@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, or, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import { statuses, services, type Person } from '../../shared/crm';
 import { db } from '../database';
-import { customers as customerTable, incomingProposals, user } from '../database/schema';
+import { customers as customerTable, incomingProposals, incomingWebsiteRequests, user } from '../database/schema';
 import { admin, authed } from '../middleware/auth';
 
 const blank = z.string().trim().max(250).default('');
@@ -58,6 +58,7 @@ export const customers = {
   remove: admin.input(idInput).handler(async ({ input }) => {
     await db.transaction(async tx => {
       await tx.update(incomingProposals).set({ customerId: null }).where(eq(incomingProposals.customerId, input.id));
+      await tx.update(incomingWebsiteRequests).set({ customerId: null }).where(eq(incomingWebsiteRequests.customerId, input.id));
       await tx.delete(customerTable).where(eq(customerTable.id, input.id));
     });
     return { ok: true };
