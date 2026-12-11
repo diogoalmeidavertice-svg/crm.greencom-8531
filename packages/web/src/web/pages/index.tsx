@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, CalendarDays, ChevronRight, CircleCheck, FileText, FlaskConical, Inbox, Info, LogOut, Moon, ShieldCheck, Sun, UsersRound, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, ChevronRight, CircleCheck, FileText, FlaskConical, Globe, Inbox, Info, LogOut, Moon, ShieldCheck, Sun, UsersRound, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { useQueryClient } from '@tanstack/react-query';
 import { proposalInboxPath, roleLabels, type Person } from '../../shared/crm';
@@ -14,11 +14,13 @@ import Login from './login';
 import Reports from './reports';
 import ProposalInbox from './proposal-inbox';
 import Team from './team';
+import WebsiteAnalysis, { websiteAnalysisLabel, websiteAnalysisPath } from './website-analysis';
 
 const nav = [
   { label: 'Calendário', slug: '/calendario', icon: CalendarDays }, { label: 'Clientes', slug: '/clientes', icon: UsersRound },
   { label: 'Reports', slug: '/reports', icon: FileText },
   { label: 'Pedidos de propostas', slug: proposalInboxPath, icon: Inbox, adminOnly: true, privateOnly: true },
+  { label: websiteAnalysisLabel, slug: websiteAnalysisPath, icon: Globe },
   { label: 'Utilizadores', slug: '/utilizadores', icon: ShieldCheck, adminOnly: true },
 ];
 export default function Index() {
@@ -68,7 +70,7 @@ function Workspace({ actor, location, demo, dark, toggleTheme, signOut }: { acto
       <div className="work-content">
         {demo && <div className="demo-banner"><FlaskConical size={16}/><strong>Demonstração</strong><span>Dados fictícios · apenas leitura</span><Link href="/">Ir para o acesso <ChevronRight size={15}/></Link></div>}
         {!demo && directory.isError && <ErrorNote message="Não foi possível carregar a lista de responsáveis."/>}
-        {inboxDenied ? <ErrorNote message="Os pedidos de propostas estão reservados a administradores."/> : current.slug === proposalInboxPath ? <ProposalInbox requestId={requestId || undefined} people={people} notify={setToast}/> : current.slug === '/clientes' ? <Customers actor={actor} people={people} customers={customers} demo={demo} notify={setToast} loading={!demo && portfolio.isLoading} failed={!demo && portfolio.isError}/> : current.slug === '/reports' ? <Reports customers={customers} demo={demo} notify={setToast}/> : current.slug === '/utilizadores' ? <Team actor={actor} demo={demo} notify={setToast}/> : <Calendar actor={actor} people={people} customers={customers} demo={demo} notify={setToast}/>}
+        {inboxDenied ? <ErrorNote message="Os pedidos de propostas estão reservados a administradores."/> : current.slug === proposalInboxPath ? <ProposalInbox requestId={requestId || undefined} people={people} notify={setToast}/> : current.slug === websiteAnalysisPath ? <WebsiteAnalysis/> : current.slug === '/clientes' ? <Customers actor={actor} people={people} customers={customers} demo={demo} notify={setToast} loading={!demo && portfolio.isLoading} failed={!demo && portfolio.isError}/> : current.slug === '/reports' ? <Reports customers={customers} demo={demo} notify={setToast}/> : current.slug === '/utilizadores' ? <Team actor={actor} demo={demo} notify={setToast}/> : <Calendar actor={actor} people={people} customers={customers} demo={demo} notify={setToast}/>}
       </div>
     </main>
     {toast && <output className="toast">{demo ? <Info size={20}/> : <CircleCheck size={20}/>}<span>{toast}</span><button aria-label="Fechar notificação" onClick={() => setToast('')}><X size={16}/></button></output>}

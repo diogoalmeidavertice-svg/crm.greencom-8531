@@ -8,6 +8,8 @@ Entrada com painel de marca em floresta e formulário claro. A pré-visualizaç�
 
 **Pedidos de propostas:** caixa de entrada reservada à administração, com a mesma tipografia, navegação e tabela do CRM. Pesquisa por ficha e filtro por estado; contactos e dados energéticos só no detalhe. O detalhe tem um endereço próprio para manter o contexto após o início de sessão. A demonstração não consulta pedidos privados.
 
+**Análise Web Site:** abaixo de «Pedidos de propostas» na navegação. Página reservada, com o cabeçalho e o estado vazio do CRM, sem métricas nem ligação a serviços externos.
+
 ## Anexos dos pedidos
 
 No detalhe de um pedido recebido, mostrar os PDFs numa secção própria com nome e descarga exclusiva a administradores, através de um URL privado e temporário.
