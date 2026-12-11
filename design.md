@@ -1,6 +1,6 @@
 # Greencom CRM — direção visual
 
-Referência: greencom.pt. A marca apresenta apenas o símbolo «G» oficial, sem o nome no logótipo, no cabeçalho do CRM, no separador do navegador e na app instalada. Os ícones de instalação usam fundo floresta #173927. Fundo marfim #f5f7f1, branco e floresta #173e2c; lima #c4f04b para ações no fundo escuro e marcadores. Grafite verde #1f3a2d e cinza-sálvia para texto. Poppins + system fallback. Escala: 12/14/16 para UI, 34/42 para títulos.
+Referência: greencom.pt. No ecrã de entrada e na barra lateral do CRM, manter o logótipo original Greencom Consulting com o nome completo. No separador do navegador e no ícone da app instalada, usar apenas o símbolo «G» oficial. Os ícones de instalação usam fundo floresta #173927. Fundo marfim #f5f7f1, branco e floresta #173e2c; lima #c4f04b para ações no fundo escuro e marcadores. Grafite verde #1f3a2d e cinza-sálvia para texto. Poppins + system fallback. Escala: 12/14/16 para UI, 34/42 para títulos.
 
 Ambiente editorial de operações: navegação lateral floresta e cabeçalho fino; calendário claro com linhas discretas e painel lateral de próximos eventos. Faixa floresta com linhas geométricas inspiradas em ligação/energia e contador de agenda. Layout de desktop responsivo, barra horizontal de navegação e calendário rolável nos ecrãs mais estreitos. Modo escuro persistente, navegação por teclado, diálogos com foco nativo, estados explícitos de carregamento, erro e vazio.
 

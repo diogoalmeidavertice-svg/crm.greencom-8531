@@ -39,8 +39,8 @@ export default function Index() {
     if (!response.error) navigate('/');
     else throw Error('Não foi possível terminar a sessão. Tente novamente.');
   }
-  if (!demo && (session.isPending || me.isLoading)) return <div className="boot"><Logo/><Loading label="A abrir Greencom CRM…"/></div>;
-  if (!demo && session.data?.user && me.isError) return <div className="boot"><Logo/><ErrorNote message="Não foi possível confirmar a sessão."/><button className="button secondary" onClick={() => void me.refetch()}>Tentar novamente</button></div>;
+  if (!demo && (session.isPending || me.isLoading)) return <div className="boot"><Logo light={dark}/><Loading label="A abrir Greencom CRM…"/></div>;
+  if (!demo && session.data?.user && me.isError) return <div className="boot"><Logo light={dark}/><ErrorNote message="Não foi possível confirmar a sessão."/><button className="button secondary" onClick={() => void me.refetch()}>Tentar novamente</button></div>;
   const actor = demo ? demoPeople[0] : me.data;
   if (!actor) return <Login dark={dark} toggleTheme={toggleTheme} onDemo={() => navigate('/demo/calendario')}/>;
   return <Workspace key={demo ? 'demo' : actor.id} actor={actor} location={location} demo={demo} signOut={signOut} dark={dark} toggleTheme={toggleTheme} />;
@@ -65,7 +65,7 @@ function Workspace({ actor, location, demo, dark, toggleTheme, signOut }: { acto
   const exit = async () => { setLeaving(true); try { await signOut(); } catch { setToast('Não foi possível terminar a sessão. Tente novamente.'); } finally {setLeaving(false);} };
   return <div className="workspace">
     <aside className="sidebar">
-      <Link href={prefix + '/calendario'} className="side-logo" aria-label="Greencom CRM — Calendário"><Logo /></Link>
+      <Link href={prefix + '/calendario'} className="side-logo" aria-label="Greencom CRM — Calendário"><Logo light/><span>CRM</span></Link>
       <div className="side-nav"><div className="side-label">ESPAÇO DE TRABALHO</div><nav aria-label="Menu principal">{items.map(item => <Link key={item.slug} href={prefix + item.slug} aria-current={current.slug === item.slug ? 'page' : undefined} className={current.slug === item.slug ? 'active' : ''}><item.icon size={19}/><span>{item.label}</span></Link>)}</nav></div>
       <div className="side-bottom"><div className="side-user"><Avatar name={actor.name}/><span><strong>{actor.name}</strong><small>{roleLabels[actor.role]}</small></span></div>{demo ? <Link className="side-exit" href="/"><ArrowLeft size={17}/> Voltar ao acesso</Link> : <button className="side-exit" onClick={() => void exit()} disabled={leaving}><LogOut size={17}/>{leaving ? 'A sair…' : 'Sair'}</button>}</div>
     </aside>
