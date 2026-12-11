@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { ArrowUpRight, FileText, Send } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { services, statuses, type Customer, type Person } from '../../shared/crm';
 import { client } from '../lib/api';
 import { str, useAction } from '../lib/action';
 import { demoReports } from '../lib/demo';
 import { formatDay } from '../lib/format';
-import { useProposals, useReports } from '../queries/crm';
+import { useReports } from '../queries/crm';
 import { Empty, ErrorNote, Loading, Modal, ReadOnly, Status } from './crm-ui';
 import { CustomerWebsiteRequest } from './website-request-management';
 
@@ -16,11 +16,7 @@ export function CustomerDialog({ customer, actor, people, demo, onClose, onDone 
   const readOnly = !!customer && !customer.editable;
   const canHistory = customer && (!readOnly || demo);
   const reports = useReports(!demo && !!canHistory && tab === 'history', customer?.id);
-  const canPropose = !demo && !!customer?.editable && actor.role !== 'call';
-  const proposals = useProposals(canPropose);
   const [remove, setRemove] = useState(false);
-  const [confirmRequest, setConfirmRequest] = useState(false);
-  const [sent, setSent] = useState('');
   const history = demo ? demoReports.filter(report => report.customerId === customer?.id) : reports.data ?? [];
   const allowOwner = actor.role === 'admin' || (!customer && actor.role === 'call');
   const ownerList = actor.role === 'call' ? people.filter(p => p.role !== 'call' || p.id === actor.id) : people;
@@ -50,16 +46,12 @@ export function CustomerDialog({ customer, actor, people, demo, onClose, onDone 
       </fieldset>
       {action.error && <ErrorNote message={action.error} />}
       <div className="modal-actions wrap">
-        {customer && !demo && actor.role === 'admin' && <button className="button danger push" type="button" disabled={action.busy} onClick={() => {setRemove(!remove); setConfirmRequest(false);}}>Apagar ficha</button>}
-        {canPropose && <button className="button secondary" type="button" disabled={!proposals.data?.enabled || action.busy} title={proposals.data?.enabled ? undefined : 'Integração de propostas não configurada'} onClick={() => {setConfirmRequest(!confirmRequest); setRemove(false);}}><Send size={15}/>{proposals.isLoading ? 'A verificar…' : 'Pedir propostas'}</button>}
+        {customer && !demo && actor.role === 'admin' && <button className="button danger push" type="button" disabled={action.busy} onClick={() => setRemove(value => !value)}>Apagar ficha</button>}
         <button className="button secondary" type="button" onClick={onClose}>Fechar</button>
         {!readOnly && <button className="button primary" disabled={action.busy}>{action.busy ? 'A processar…' : 'Guardar ficha'}</button>}
       </div>
-      {canPropose && !proposals.isLoading && !proposals.data?.enabled && <div className="fine-print">A integração de propostas não está configurada.</div>}
     </form>}
     {tab === 'info' && remove && customer && <div className="confirm-row"><span>Apagar a ficha e os respetivos reports? Os eventos mantêm-se.</span><button className="button danger" disabled={action.busy} onClick={() => void action.run(() => client.customers.remove({ id: customer.id }), 'Ficha apagada.')}>Confirmar</button></div>}
-    {tab === 'info' && confirmRequest && customer && <div className="confirm-row neutral"><span>Enviar os dados guardados desta ficha para o CRM de propostas?</span><button className="button primary" disabled={action.busy} onClick={() => void action.run(async () => { const response = await client.proposals.request({ id: customer.id }); setSent(response.url); setConfirmRequest(false); window.open(response.url, '_blank', 'noopener,noreferrer'); })}>Enviar</button></div>}
     {tab === 'info' && customer && !demo && actor.role === 'admin' && <CustomerWebsiteRequest customerId={customer.id} people={people} onReassigned={() => setOwnerDraft(undefined)}/>}
-    {sent && <div className="mini-note"><a className="text-button" href={sent} target="_blank" rel="noreferrer">Abrir pedido <ArrowUpRight size={15}/></a></div>}
   </Modal>;
 }

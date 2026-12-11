@@ -8,7 +8,6 @@ export const useTeam = (enabled: boolean) => useQuery(orpc.team.list.queryOption
 export const useCustomers = (enabled: boolean) => useQuery(orpc.customers.list.queryOptions({ enabled }));
 export const useCalendar = (input: Parameters<typeof orpc.calendar.list.queryOptions>[0]['input'], enabled: boolean) => useQuery(orpc.calendar.list.queryOptions({ input, enabled }));
 export const useReports = (enabled: boolean, customerId?: string) => useQuery(orpc.reports.list.queryOptions({ input: { customerId }, enabled }));
-export const useProposals = (enabled: boolean) => useQuery(orpc.proposals.status.queryOptions({ enabled }));
 export function useRefresh() {
   const query = useQueryClient();
   return () => query.invalidateQueries();

@@ -5,10 +5,9 @@ import type { Person } from '../../shared/crm';
 import { WebsiteRequestManagement } from '../components/website-request-management';
 import { Avatar, Empty, ErrorNote, Loading, errMessage } from '../components/crm-ui';
 import { formatDay } from '../lib/format';
+import { websiteInboxLabel, websiteInboxPath } from '../lib/website-inbox';
 import { useWebsiteDetail, useWebsiteDownload, useWebsiteInbox, type WebsiteInboxCursor } from '../queries/website-inbox';
 
-export const websiteAnalysisPath = '/analise-web-site';
-export const websiteAnalysisLabel = 'Análise Web Site';
 const formatDate = (value: string) => formatDay(new Date(value), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Lisbon' });
 const formatSize = (bytes: number) => bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toLocaleString('pt-PT', { maximumFractionDigits: 1 })} MB` : `${Math.ceil(bytes / 1024)} KB`;
 
@@ -23,12 +22,12 @@ function RequestList() {
   const query = useWebsiteInbox(pages.at(-1));
   const next = query.data?.next;
   return <>
-    <header className="page-head"><div><div className="eyebrow"><i/> FORMULÁRIO DO SITE</div><h1>{websiteAnalysisLabel}</h1><p>Pedidos recebidos através de «Vamos Conversar» no site da Greencom.</p></div></header>
+    <header className="page-head"><div><div className="eyebrow"><i/> FORMULÁRIO DO SITE</div><h1>{websiteInboxLabel}</h1><p>Pedidos recebidos através de «Vamos Conversar» no site da Greencom.</p></div></header>
     <section className="panel" aria-label="Pedidos do site">
       <div className="panel-head"><div><h2>Caixa de entrada</h2><p>Acesso reservado a administradores</p></div><span className="small-icon"><Globe size={18}/></span></div>
       {query.isPending ? <Loading label="A carregar pedidos…"/> : query.isError ? <div className="filters"><ErrorNote message="Não foi possível carregar os pedidos do site."/><button className="button secondary" type="button" disabled={query.isFetching} onClick={() => void query.refetch()}>Tentar novamente</button></div> : !query.data.items.length ? <Empty icon={<Globe size={22}/>} title="Ainda não há pedidos" description="Os pedidos enviados através do formulário do site aparecem aqui."/> :
         <div className="table-scroll"><table aria-label="Pedidos do formulário do site"><thead><tr><th>Nome</th><th>Serviço</th><th>Recebido em</th><th>Seguimento</th><th>Pedido</th></tr></thead><tbody>{query.data.items.map(row => <tr key={row.id}>
-          <td><div className="person-cell"><Avatar name={row.name}/><strong>{row.name}</strong></div></td><td>{row.service}</td><td><time dateTime={row.receivedAt}>{formatDate(row.receivedAt)}</time></td><td>{row.deletionStartedAt ? <span className="status status-3">Eliminação pendente</span> : <><span>{row.status}</span>{row.customerId && <span className="status status-4 website-linked">Ficha associada</span>}</>}</td><td><Link className="text-button" href={`${websiteAnalysisPath}/${row.id}`} aria-label={`Abrir pedido de ${row.name}`}>Abrir <ChevronRight size={15}/></Link></td>
+          <td><div className="person-cell"><Avatar name={row.name}/><strong>{row.name}</strong></div></td><td>{row.service}</td><td><time dateTime={row.receivedAt}>{formatDate(row.receivedAt)}</time></td><td>{row.deletionStartedAt ? <span className="status status-3">Eliminação pendente</span> : <><span>{row.status}</span>{row.customerId && <span className="status status-4 website-linked">Ficha associada</span>}</>}</td><td><Link className="text-button" href={`${websiteInboxPath}/${row.id}`} aria-label={`Abrir pedido de ${row.name}`}>Abrir <ChevronRight size={15}/></Link></td>
         </tr>)}</tbody></table></div>}
       {(pages.length > 0 || next) && <div className="pagination"><span>Página {pages.length + 1}</span><div><button className="button secondary" type="button" disabled={!pages.length} onClick={() => setPages(prev => prev.slice(0, -1))}>Anterior</button><button className="button secondary" type="button" disabled={!next} onClick={() => next && setPages(prev => [...prev, next])}>Seguinte</button></div></div>}
     </section>
@@ -48,7 +47,7 @@ function RequestDetail({ id, people, notify }: { id: string } & Actions) {
     download.reset();
   } });
   return <>
-    <div><Link className="text-button" href={websiteAnalysisPath}><ArrowLeft size={16}/> Voltar aos pedidos do site</Link></div>
+    <div><Link className="text-button" href={websiteInboxPath}><ArrowLeft size={16}/> Voltar aos pedidos do site</Link></div>
     <header className="page-head"><div><div className="eyebrow"><i/> PEDIDO DO SITE</div><h1>{row?.name ?? 'Detalhe do pedido'}</h1><p>{row ? <>Recebido em <time dateTime={row.receivedAt}>{formatDate(row.receivedAt)}</time></> : 'Formulário «Vamos Conversar»'}</p></div></header>
     {query.isPending ? <Loading label="A carregar pedido…"/> : query.isError ? <ErrorNote message={errMessage(query.error)}/> : row && <>
       {!row.deletionStartedAt && <>
@@ -62,7 +61,7 @@ function RequestDetail({ id, people, notify }: { id: string } & Actions) {
         {download.isError && <ErrorNote message="Não foi possível descarregar o anexo. Tente novamente."/>}
       </section>
       </>}
-      <WebsiteRequestManagement row={row} people={people} notify={notify} onRemoved={() => navigate(websiteAnalysisPath)}/>
+      <WebsiteRequestManagement row={row} people={people} notify={notify} onRemoved={() => navigate(websiteInboxPath)}/>
     </>}
   </>;
 }

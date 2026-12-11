@@ -4,6 +4,7 @@ import { Link } from 'wouter';
 import { roleLabels, websiteRequestStatuses, type Person, type WebsiteRequestStatus } from '../../shared/crm';
 import { useWebsiteForCustomer, useWebsiteWorkflowActions, type WebsiteWorkflow } from '../queries/website-inbox';
 import { ErrorNote, Loading, Modal, errMessage } from './crm-ui';
+import { websiteInboxLabel, websiteInboxPath } from '../lib/website-inbox';
 
 type Props = { people: Person[]; notify: (message: string) => void; onRemoved?: () => void; onReassigned?: () => void };
 export function CustomerWebsiteRequest({ customerId, people, onReassigned }: { customerId: string; people: Person[]; onReassigned: () => void }) {
@@ -12,8 +13,8 @@ export function CustomerWebsiteRequest({ customerId, people, onReassigned }: { c
   if (query.isPending) return <Loading label="A verificar pedidos do site…"/>;
   if (query.isError) return <ErrorNote message="Não foi possível verificar o pedido do site associado."/>;
   return <>
-    {query.data && <section className="website-customer-workflow" aria-label="Pedido associado da Análise Web Site">
-      <div className="website-workflow-heading"><strong>Análise Web Site</strong><Link className="text-button" href={`/analise-web-site/${query.data.id}`}>Abrir pedido do site <ChevronRight size={15}/></Link></div>
+    {query.data && <section className="website-customer-workflow" aria-label={`Pedido associado — ${websiteInboxLabel}`}>
+      <div className="website-workflow-heading"><strong>{websiteInboxLabel}</strong><Link className="text-button" href={`${websiteInboxPath}/${query.data.id}`}>Abrir pedido do site <ChevronRight size={15}/></Link></div>
       <WebsiteRequestManagement key={query.data.id} row={query.data} people={people} notify={notify} onReassigned={onReassigned} inCustomer/>
     </section>}
     {message && <output className="mini-note">{message}</output>}
