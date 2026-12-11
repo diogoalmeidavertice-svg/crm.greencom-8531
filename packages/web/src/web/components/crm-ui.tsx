@@ -3,8 +3,8 @@ import { CircleAlert, LoaderCircle, LockKeyhole, X } from 'lucide-react';
 import { initials } from '../lib/format';
 import { statuses } from '../../shared/crm';
 
-export function Logo({ light = false }: { light?: boolean }) {
-  return <img className="brand-logo" src={light ? '/images/greencom-light.png' : '/images/greencom.png'} alt="Greencom Consulting" />;
+export function Logo() {
+  return <img className="brand-logo" src="/icons/greencom-symbol.png" width={128} height={128} alt="Greencom" />;
 }
 export function Avatar({ name }: { name: string }) { return <span className="avatar" aria-hidden="true">{initials(name)}</span>; }
 export function Loading({ label = 'A carregar…' }: {label?: string}) { return <output className="notice"><LoaderCircle className="spin" size={18} />{label}</output>; }

@@ -23,3 +23,8 @@ Administradores atribuem pedidos a um responsável (cria ou reutiliza a ficha pe
 - Confirmado: API pública na Vercel devolve 404, ao contrário do preview Runable. O build Vite não inicia o servidor Bun de produção.
 - Adicionar uma função Vercel no pacote web que encaminha para o Hono existente; separar API e SPA. Não alterar autenticação, permissões, base de produção ou publicação.
 - Testar deteção da função, regras de routing e autenticação com uma base local descartável. Entregar patch e instruções para publicação pelo utilizador.
+
+## PWA do CRM existente
+- Usar o símbolo «G» oficial sem texto na interface, separador e instalação Windows/Android/iPhone; manter o mesmo endereço e as mesmas permissões.
+- Manifesto standalone, ícone iOS e ícones Android adaptáveis; sem guardar páginas privadas ou respostas da API. Sem ligação, mostrar apenas uma mensagem neutra ao abrir a app.
+- Verificar o build, o navegador e a implantação existente; sem alterações à base de dados, à API ou ao alojamento.

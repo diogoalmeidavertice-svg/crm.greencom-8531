@@ -28,7 +28,7 @@ export default function Login({ onDemo, dark, toggleTheme }: {onDemo: () => void
   return <main className="login-shell">
     <section className="login-brand">
       <EnergyArt />
-      <div className="login-logo"><Logo light /><span>CRM</span></div>
+      <div className="login-logo"><Logo /></div>
       <div className="brand-message"><span className="eyebrow on-forest"><i /> ÁREA DE TRABALHO COMERCIAL</span><h1>Mais energia.<br/><em>Mais ligação.</em></h1><p>Carteira de clientes, agenda e seguimento comercial num só lugar.</p></div>
       <div className="brand-links"><span><CalendarDays /> Agenda</span><span><UsersRound /> Clientes</span><span><FileText /> Reports</span></div>
     </section>
